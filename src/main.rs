@@ -11,8 +11,9 @@ struct Cli {
     part_two: bool,
 }
 
-const DAYS: [[fn(Vec<&str>) -> isize; 2]; 1] = [
-    [days::day1::part_one, days::day1::part_two]
+const DAYS: [[fn(Vec<&str>) -> isize; 2]; 2] = [
+    [days::day1::part_one, days::day1::part_two],
+    [days::day2::part_one, days::day2::part_two],
 ];
 
 fn main() {
