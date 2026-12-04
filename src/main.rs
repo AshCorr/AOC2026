@@ -1,4 +1,4 @@
-mod days;
+use aoc2026::DAYS;
 
 use clap::Parser;
 
@@ -10,12 +10,6 @@ struct Cli {
     #[arg(short, long, default_value_t = false)]
     part_two: bool,
 }
-
-const DAYS: [[fn(Vec<&str>) -> isize; 2]; 3] = [
-    [days::day1::part_one, days::day1::part_two],
-    [days::day2::part_one, days::day2::part_two],
-    [days::day3::part_one, days::day3::part_two],
-];
 
 fn main() {
     let cli = Cli::parse();
