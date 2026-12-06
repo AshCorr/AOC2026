@@ -54,19 +54,19 @@ fn solve(barcode: Vec<char>) -> usize {
     barcode.len()
 }
 
-pub fn part_one(lines: Vec<&str>) -> isize {
+pub fn part_one(lines: Vec<&str>) -> String {
     let mut total = 0;
     for line in lines {
         let barcode: Vec<char> = line.chars().collect();
         total += solve(barcode);
     }
     
-    total as isize
+    total.to_string()
 }
 
-pub fn part_two(lines: Vec<&str>) -> isize {
+pub fn part_two(lines: Vec<&str>) -> String {
     let barcode: Vec<char> = lines.join("").chars().collect();
-    solve(barcode) as isize
+    solve(barcode).to_string()
 }
 
 #[cfg(test)]
@@ -75,12 +75,12 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(vec!["rgbrgbrgbr"]), 3);
-        assert_eq!(part_one(vec!["?rv"]), 2);
-        assert_eq!(part_one(vec!["o??v???y"]), 5);
-        assert_eq!(part_one(vec!["??bg?v??"]), 4);
-        assert_eq!(part_one(vec!["??b?????"]), 1);
-        assert_eq!(part_one(vec!["???"]), 1);
+        assert_eq!(part_one(vec!["rgbrgbrgbr"]), "3");
+        assert_eq!(part_one(vec!["?rv"]), "2");
+        assert_eq!(part_one(vec!["o??v???y"]), "5");
+        assert_eq!(part_one(vec!["??bg?v??"]), "4");
+        assert_eq!(part_one(vec!["??b?????"]), "1");
+        assert_eq!(part_one(vec!["???"]), "1");
     }
 
     #[test]
@@ -100,6 +100,6 @@ mod tests {
             "??",
             "?????",
             "?r??v?r"
-        ]), 16);
+        ]), "16");
     }
 }

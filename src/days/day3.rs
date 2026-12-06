@@ -51,7 +51,7 @@ fn is_square(grid: &Grid, first: &Vec2, vector: Vec2) -> bool {
     false
 }
 
-pub fn part_one(lines: Vec<&str>) -> isize {
+pub fn part_one(lines: Vec<&str>) -> String {
     let grid = grid(lines);
 
     let mut total = 0;
@@ -78,10 +78,10 @@ pub fn part_one(lines: Vec<&str>) -> isize {
         }
     }
 
-    total
+    total.to_string()
 }
 
-pub fn part_two(lines: Vec<&str>) -> isize {
+pub fn part_two(lines: Vec<&str>) -> String {
     let grid = grid(lines);
     let points = points(&grid);
 
@@ -97,7 +97,7 @@ pub fn part_two(lines: Vec<&str>) -> isize {
     }
 
     // Theres duplicates, dividing by 2 fixes it. I'm sure theres some mathemagical reason for it, but this works.
-    total / 2
+    (total / 2).to_string()
 }
 
 #[cfg(test)]
@@ -111,21 +111,21 @@ mod tests {
             ".##.",
             ".##.",
             "#..#",
-        ]), 2);
+        ]), "2");
         assert_eq!(part_one(vec![
             "#.#.#",
             ".....",
             "#.#.#",
             ".....",
             "#.#.#",
-        ]), 5);
+        ]), "5");
         assert_eq!(part_one(vec![
             "#####",
             "#####",
             "#####",
             "#####",
             "#####",
-        ]), 30);
+        ]), "30");
     }
 
     #[test]
@@ -136,21 +136,21 @@ mod tests {
             ".....",
             ".....",
             "#...#",
-        ]), 1);
+        ]), "1");
         assert_eq!(part_two(vec![
             ".#...",
             "....#",
             ".....",
             "#....",
             "...#.",
-        ]), 1);
+        ]), "1");
         assert_eq!(part_two(vec![
             "..#..",
             ".....",
             "#...#",
             ".....",
             "..#..",
-        ]), 1);
+        ]), "1");
         assert_eq!(part_two(vec![
             "..#....",
             "....#..",
@@ -159,7 +159,7 @@ mod tests {
             "#....#.",
             "..#....",
             "....#..",
-        ]), 6);
+        ]), "6");
         assert_eq!(part_two(vec![
             "#######",
             "#######",
@@ -168,6 +168,6 @@ mod tests {
             "#######",
             "#######",
             "#######",
-        ]), 196);
+        ]), "196");
     }
 }

@@ -27,20 +27,20 @@ fn distance(data: Vec<isize>) -> isize {
     }).1
 }
 
-pub fn part_one(lines: Vec<&str>) -> isize {
+pub fn part_one(lines: Vec<&str>) -> String {
     let line = lines.get(0).expect("Expected atleast 1 line");
     let chars: Vec<isize> = line.chars().map(letter_to_value).collect();
 
-    distance(chars)
+    distance(chars).to_string()
 }
 
-pub fn part_two(lines: Vec<&str>) -> isize {
+pub fn part_two(lines: Vec<&str>) -> String {
     let line = lines.get(0).expect("Expected atleast 1 line");
     let mut chars: Vec<isize> = line.chars().map(letter_to_value).collect();
     chars.sort();
     chars.reverse();
 
-    distance(chars)
+    distance(chars).to_string()
 }
 
 #[cfg(test)]
@@ -49,15 +49,15 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(vec!["roygbv",]), 11);
-        assert_eq!(part_one(vec!["vbgyor",]), 30);
-        assert_eq!(part_one(vec!["vvvvvv",]), 35);
+        assert_eq!(part_one(vec!["roygbv",]), "11");
+        assert_eq!(part_one(vec!["vbgyor",]), "30");
+        assert_eq!(part_one(vec!["vvvvvv",]), "35");
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(vec!["vrvbvg",]), 33);
-        assert_eq!(part_two(vec!["groovyyoyo",]), 55);
-        assert_eq!(part_two(vec!["roygbvroygbvroygbv",]), 103);
+        assert_eq!(part_two(vec!["vrvbvg",]), "33");
+        assert_eq!(part_two(vec!["groovyyoyo",]), "55");
+        assert_eq!(part_two(vec!["roygbvroygbvroygbv",]), "103");
     }
 }

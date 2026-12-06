@@ -12,12 +12,12 @@ fn counts(lines: Vec<&str>) -> Vec<isize> {
     test.iter().map(|(k, _)| **k).collect::<Vec<isize>>()
 }
 
-pub fn part_one(lines: Vec<&str>) -> isize {
-    counts(lines).iter().take(3).product()
+pub fn part_one(lines: Vec<&str>) -> String {
+    counts(lines).iter().take(3).product::<isize>().to_string()
 }
 
-pub fn part_two(lines: Vec<&str>) -> isize {
-    counts(lines).iter().rev().take(3).product()
+pub fn part_two(lines: Vec<&str>) -> String {
+    counts(lines).iter().rev().take(3).product::<isize>().to_string()
 }
 
 #[cfg(test)]
@@ -52,11 +52,11 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(data()), 186276);
+        assert_eq!(part_one(data()), "186276");
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(data()), 193050);
+        assert_eq!(part_two(data()), "193050");
     }
 }

@@ -56,7 +56,7 @@ fn press(operation: &Operation, display: usize) -> usize {
     }
 }
 
-pub fn part_one(lines: Vec<&str>) -> isize {
+pub fn part_one(lines: Vec<&str>) -> String {
     let operations = parse(lines[0]);
     let mut numbers: FxHashSet<usize> = FxHashSet::default();
 
@@ -72,10 +72,10 @@ pub fn part_one(lines: Vec<&str>) -> isize {
         }
     }
 
-    numbers.iter().sum::<usize>() as isize
+    numbers.iter().sum::<usize>().to_string()
 }
 
-pub fn part_two(lines: Vec<&str>) -> isize {
+pub fn part_two(lines: Vec<&str>) -> String {
     let operations = parse(lines[0]);
 
     let mut seen: FxHashSet<usize> = FxHashSet::default();
@@ -97,7 +97,7 @@ pub fn part_two(lines: Vec<&str>) -> isize {
         }
     }
 
-    seen.iter().sum::<usize>() as isize
+    seen.iter().sum::<usize>().to_string()
 }
 
 #[cfg(test)]
@@ -106,11 +106,11 @@ mod tests {
     
     #[test]
     fn test_part_one() {
-        assert_eq!(part_one(vec!["[9] [*9] [/2] [1->9] [oct] [bksp]"]), 4268);
+        assert_eq!(part_one(vec!["[9] [*9] [/2] [1->9] [oct] [bksp]"]), "4268");
     }
 
     #[test]
     fn test_part_two() {
-        assert_eq!(part_two(vec!["[9] [*9] [/2] [1->9] [oct] [bksp]"]), 35332647);
+        assert_eq!(part_two(vec!["[9] [*9] [/2] [1->9] [oct] [bksp]"]), "35332647");
     }
 }
