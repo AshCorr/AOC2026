@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+use rustc_hash::FxHashSet;
+
 #[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
 enum Operation {
     Append(usize),
@@ -56,7 +58,7 @@ fn press(operation: &Operation, display: usize) -> usize {
 
 pub fn part_one(lines: Vec<&str>) -> isize {
     let operations = parse(lines[0]);
-    let mut numbers: HashSet<usize> = HashSet::new();
+    let mut numbers: FxHashSet<usize> = FxHashSet::default();
 
     for x in &operations {
         for y in &operations {
@@ -76,12 +78,11 @@ pub fn part_one(lines: Vec<&str>) -> isize {
 pub fn part_two(lines: Vec<&str>) -> isize {
     let operations = parse(lines[0]);
 
-    let mut seen: HashSet<usize> = HashSet::new();
+    let mut seen: FxHashSet<usize> = FxHashSet::default();
     let mut unseen: Vec<usize> = vec![0];
 
     // Next numbers to check which haven't been seen yet
-    while !unseen.is_empty() {
-        let current = unseen.pop().unwrap();
+    while let Some(current) = unseen.pop() {
 
         for op in &operations {
             let next = press(&op, current);
